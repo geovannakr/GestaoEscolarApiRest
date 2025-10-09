@@ -99,6 +99,7 @@ public class TurmaDAO {
            stmt.setString(1,turma.getNome());
            stmt.setInt(2,turma.getIdCurso());
            stmt.setInt(3,turma.getIdProfessor());
+           stmt.setInt(4,turma.getId());
            stmt.executeUpdate();
         }
     }
@@ -129,4 +130,6 @@ public class TurmaDAO {
             stmt.executeUpdate();
         }
     }
+
+
 }

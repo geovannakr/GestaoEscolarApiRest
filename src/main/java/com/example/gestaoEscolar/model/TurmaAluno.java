@@ -1,10 +1,10 @@
 package com.example.gestaoEscolar.model;
 
-public class turmaAluno {
+public class TurmaAluno {
     private int idTurma;
     private int idAluno;
 
-    public turmaAluno(int idTurma, int idAluno) {
+    public TurmaAluno(int idTurma, int idAluno) {
         this.idTurma = idTurma;
         this.idAluno = idAluno;
     }

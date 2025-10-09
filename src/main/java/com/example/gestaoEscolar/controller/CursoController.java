@@ -4,6 +4,7 @@ import com.example.gestaoEscolar.dto.curso.CriacaoCursoRequisicaoDTO;
 import com.example.gestaoEscolar.dto.curso.CriacaoCursoRespostaDTO;
 import com.example.gestaoEscolar.service.AlunoService;
 import com.example.gestaoEscolar.service.CursoService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,7 +20,7 @@ public class CursoController {
     public CursoController(CursoService service){ this.service = service;}
 
     @PostMapping
-    public ResponseEntity<CriacaoCursoRespostaDTO> criarCurso(@RequestBody CriacaoCursoRequisicaoDTO requisicaoCurso){
+    public ResponseEntity<CriacaoCursoRespostaDTO> criarCurso(@Valid @RequestBody CriacaoCursoRequisicaoDTO requisicaoCurso){
         try{
             return ResponseEntity.status(HttpStatus.CREATED).body(service.criar(requisicaoCurso));
         }catch (SQLException e){
@@ -49,12 +50,22 @@ public class CursoController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<CriacaoCursoRespostaDTO> atualizarCurso(@PathVariable int id, @RequestBody CriacaoCursoRequisicaoDTO requisicaoCurso){
+    public ResponseEntity<CriacaoCursoRespostaDTO> atualizarCurso(@Valid @PathVariable int id, @RequestBody CriacaoCursoRequisicaoDTO requisicaoCurso){
         try{
             return ResponseEntity.status(HttpStatus.OK).body(service.atualizarCurso(id, requisicaoCurso));
         }catch (Exception e){
             e.printStackTrace();
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deletarCurso(@PathVariable int id){
+        try{
+            service.deletarCurso(id);
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 }

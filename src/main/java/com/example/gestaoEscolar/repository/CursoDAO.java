@@ -2,11 +2,12 @@ package com.example.gestaoEscolar.repository;
 
 import com.example.gestaoEscolar.Conexao.Conexao;
 import com.example.gestaoEscolar.model.Curso;
+import org.springframework.stereotype.Repository;
 
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
-
+@Repository
 public class CursoDAO {
 
     public boolean buscarCursoDuplicado(String codigo) throws SQLException{
@@ -93,6 +94,7 @@ public class CursoDAO {
 
             stmt.setString(1, curso.getNome());
             stmt.setString(2, curso.getCodigo());
+            stmt.setInt(3,curso.getId());
             stmt.executeUpdate();
         }
     }

@@ -3,6 +3,7 @@ package com.example.gestaoEscolar.controller;
 import com.example.gestaoEscolar.dto.professor.CriacaoProfessorRequisicaoDTO;
 import com.example.gestaoEscolar.dto.professor.CriacaoProfessorRespostaDTO;
 import com.example.gestaoEscolar.service.ProfessorService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,7 +20,7 @@ public class ProfessorController {
     public ProfessorController(ProfessorService service){ this.service = service; }
 
     @PostMapping
-    public ResponseEntity<CriacaoProfessorRespostaDTO> criarProfessor(@RequestBody CriacaoProfessorRequisicaoDTO requisicaoProfessor){
+    public ResponseEntity<CriacaoProfessorRespostaDTO> criarProfessor(@Valid @RequestBody CriacaoProfessorRequisicaoDTO requisicaoProfessor){
         try{
             return ResponseEntity.status(HttpStatus.CREATED).body(service.criar(requisicaoProfessor));
         }catch (SQLException e){
@@ -49,7 +50,7 @@ public class ProfessorController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<CriacaoProfessorRespostaDTO> atualizarProfessor(@PathVariable int id, @RequestBody CriacaoProfessorRequisicaoDTO requisicaoProfessor){
+    public ResponseEntity<CriacaoProfessorRespostaDTO> atualizarProfessor(@Valid @PathVariable int id, @RequestBody CriacaoProfessorRequisicaoDTO requisicaoProfessor){
         try{
             return ResponseEntity.status(HttpStatus.OK).body(service.atualizarProfessor(id, requisicaoProfessor));
         }catch (Exception e){

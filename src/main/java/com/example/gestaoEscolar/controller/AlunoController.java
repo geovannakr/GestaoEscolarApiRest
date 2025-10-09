@@ -3,6 +3,7 @@ package com.example.gestaoEscolar.controller;
 import com.example.gestaoEscolar.dto.aluno.CriacaoAlunoRequisicaoDTO;
 import com.example.gestaoEscolar.dto.aluno.CriacaoAlunoRespostaDTO;
 import com.example.gestaoEscolar.service.AlunoService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,7 +20,7 @@ public class AlunoController {
     public AlunoController(AlunoService service){ this.service = service; }
 
     @PostMapping
-    public ResponseEntity<CriacaoAlunoRespostaDTO> criarAluno(@RequestBody CriacaoAlunoRequisicaoDTO requisicaoAluno){
+    public ResponseEntity<CriacaoAlunoRespostaDTO> criarAluno(@Valid @RequestBody CriacaoAlunoRequisicaoDTO requisicaoAluno){
         try{
             return ResponseEntity.status(HttpStatus.CREATED).body(service.criar(requisicaoAluno));
         }catch (SQLException e){
@@ -49,7 +50,7 @@ public class AlunoController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<CriacaoAlunoRespostaDTO> atualizarAluno(@PathVariable int id, @RequestBody CriacaoAlunoRequisicaoDTO requisicaoAluno){
+    public ResponseEntity<CriacaoAlunoRespostaDTO> atualizarAluno(@Valid @PathVariable int id, @RequestBody CriacaoAlunoRequisicaoDTO requisicaoAluno){
         try{
             return ResponseEntity.status(HttpStatus.OK).body(service.atualizarAluno(id, requisicaoAluno));
         }catch (Exception e){
