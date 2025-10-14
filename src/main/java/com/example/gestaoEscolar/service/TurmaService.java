@@ -1,5 +1,7 @@
 package com.example.gestaoEscolar.service;
 
+import com.example.gestaoEscolar.dto.professor.CriacaoProfessorRequisicaoDTO;
+import com.example.gestaoEscolar.dto.professor.CriacaoProfessorRespostaDTO;
 import com.example.gestaoEscolar.dto.turma.CriacaoTurmaRequisicaoDTO;
 import com.example.gestaoEscolar.dto.turma.CriacaoTurmaRespostaDTO;
 import com.example.gestaoEscolar.mapper.TurmaMapper;
@@ -19,41 +21,7 @@ public class TurmaService {
         this.mapper = mapper;
     }
 
-    public CriacaoTurmaRespostaDTO criar(CriacaoTurmaRequisicaoDTO requisicaoTurma) throws SQLException{
+    public CriacaoProfessorRespostaDTO criar(CriacaoProfessorRequisicaoDTO requisicaoProfessor) throws SQLException {
         return mapper.paraRespostaDto(repository.inserirTurma(mapper.paraEntidade(requisicaoTurma)));
-    }
-
-    public List<CriacaoTurmaRespostaDTO> listarTurmas() throws SQLException{
-        return repository.listarTurmas().stream().map(mapper::paraRespostaDto).toList();
-    }
-
-    public CriacaoTurmaRespostaDTO listarPorId(int id) throws SQLException{
-        Turma turma = repository.buscarTurmaPorId(id);
-
-        if(turma == null){
-            throw new RuntimeException("Turma inexistente!");
-        }
-        return mapper.paraRespostaDto(repository.buscarTurmaPorId(id));
-    }
-
-    public CriacaoTurmaRespostaDTO atualizarTurma(int id, CriacaoTurmaRequisicaoDTO requisicaoTurma) throws SQLException{
-        Turma turma = repository.buscarTurmaPorId(id);
-
-        if(turma == null){
-            throw new RuntimeException("Turma inexistente!");
-        }
-
-        Turma newTurma = mapper.paraUpdate(requisicaoTurma, turma);
-        repository.atualizarTurma(newTurma);
-        return mapper.paraRespostaDto(newTurma);
-    }
-
-    public void deletarTurma(int id) throws SQLException{
-        Turma turma = repository.buscarTurmaPorId(id);
-
-        if(!repository.turmaExiste(id)){
-            throw new  RuntimeException("Turma inexistente!");
-        }
-        repository.deletarTurma(id);
     }
 }

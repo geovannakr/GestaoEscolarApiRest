@@ -11,48 +11,55 @@ import java.util.List;
 
 @Service
 public class AlunoService {
-    private final AlunoMapper mapper;
-    private final AlunoDAO repository;
 
-    public AlunoService(AlunoMapper mapper, AlunoDAO repository) {
-        this.mapper = mapper;
+    private AlunoDAO repository;
+    private AlunoMapper mapper;
+
+    public AlunoService(AlunoDAO repository, AlunoMapper mapper) {
         this.repository = repository;
+        this.mapper = mapper;
+    }
+
+    public List<CriacaoAlunoRespostaDTO> listarAlunos() throws SQLException {
+        return repository.listarAlunos()
+                .stream()
+                .map(mapper::paraRespostaDto)
+                .toList();
+    }
+
+    public CriacaoAlunoRespostaDTO buscarAlunoPorId(int id) throws SQLException{
+        Aluno aluno = repository.buscarAlunoPorId(id);
+
+        if(aluno == null){
+            throw new RuntimeException("Aluno não existe!");
+        }
+
+        return mapper.paraRespostaDto(aluno);
     }
 
     public CriacaoAlunoRespostaDTO criar(CriacaoAlunoRequisicaoDTO requisicaoDTO) throws SQLException{
-        return mapper.paraRespostaDto(repository.inserirAluno(mapper.paraEntidade((requisicaoDTO))));
+        return mapper.paraRespostaDto(repository.criarAluno(mapper.paraEntidade(requisicaoDTO)));
     }
 
-    public List<CriacaoAlunoRespostaDTO> listarAlunos() throws SQLException{
-        return repository.listarAlunos().stream().map(mapper::paraRespostaDto).toList();
-    }
-
-    public CriacaoAlunoRespostaDTO listarPorId(int id) throws SQLException{
+    public CriacaoAlunoRespostaDTO atualizar(int id, CriacaoAlunoRequisicaoDTO requisicaoDto) throws SQLException{
         Aluno aluno = repository.buscarAlunoPorId(id);
 
         if(aluno == null){
-            throw new RuntimeException("Aluno inexistente!");
-        }
-        return mapper.paraRespostaDto(repository.buscarAlunoPorId(id));
-    }
-
-    public CriacaoAlunoRespostaDTO atualizarAluno(int id, CriacaoAlunoRequisicaoDTO requisicaoAluno) throws SQLException{
-        Aluno aluno = repository.buscarAlunoPorId(id);
-
-        if(aluno == null){
-            throw new RuntimeException("Aluno inexistente!");
+            throw new RuntimeException("Aluno não existe!");
         }
 
-        Aluno newAluno = mapper.paraUpdate(requisicaoAluno, aluno);
-        repository.atualizarAluno(newAluno);
+        Aluno newAluno = mapper.paraUpdate(requisicaoDto, aluno);
+        repository.atualizarAluno(id, newAluno);
         return mapper.paraRespostaDto(newAluno);
     }
 
-    public void deletarAluno(int id) throws SQLException{
+    public void excluir(int id) throws SQLException{
         Aluno aluno = repository.buscarAlunoPorId(id);
-        if(!repository.alunoExiste(id)){
-            throw new RuntimeException("Aluno inexistente!");
+
+        if(aluno == null){
+            throw new RuntimeException("Aluno não existe!");
         }
-        repository.deletarAluno(id);
+
+        repository.excluirAluno(id);
     }
 }

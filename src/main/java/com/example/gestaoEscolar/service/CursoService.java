@@ -8,54 +8,70 @@ import com.example.gestaoEscolar.repository.CursoDAO;
 import org.springframework.stereotype.Service;
 
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class CursoService {
-    private final CursoDAO repository;
-    private final CursoMapper mapper;
+
+    private CursoDAO repository;
+    private CursoMapper mapper;
 
     public CursoService(CursoDAO repository, CursoMapper mapper) {
         this.repository = repository;
         this.mapper = mapper;
     }
 
-    public CriacaoCursoRespostaDTO criar(CriacaoCursoRequisicaoDTO requisicaoCurso) throws SQLException {
-        return mapper.paraRespostaDto(repository.inserirCurso(mapper.paraEntidade(requisicaoCurso)));
+    public List<CriacaoCursoRespostaDTO> listarCursos() throws SQLException {
+        List<CriacaoCursoRespostaDTO> cursos = new ArrayList<>();
+
+        for(Curso curso : repository.listarCursos()){
+            cursos.add(
+                    mapper.paraRespostaDto
+                            (curso, repository.listarNomeProfessores(curso.getId())));
+        }
+
+        return cursos;
     }
 
-    public List<CriacaoCursoRespostaDTO> listarCursos() throws SQLException{
-        return repository.listarCursos().stream().map(mapper::paraRespostaDto).toList();
-    }
-
-    public CriacaoCursoRespostaDTO listarPorId(int id)throws SQLException{
+    public CriacaoCursoRespostaDTO buscarCursoPorId(int id) throws SQLException{
         Curso curso = repository.buscarCursoPorId(id);
 
         if(curso == null){
-            throw new RuntimeException("Curso inexistente!");
+            throw new RuntimeException("Curso não existe!");
         }
 
-        return mapper.paraRespostaDto(repository.buscarCursoPorId(id));
+        return mapper.paraRespostaDto(curso, repository.listarNomeProfessores(curso.getId()));
     }
 
-    public CriacaoCursoRespostaDTO atualizarCurso(int id, CriacaoCursoRequisicaoDTO requisicaoCurso) throws SQLException {
+    public CriacaoCursoRespostaDTO criar(CriacaoCursoRequisicaoDTO requisicaoDTO) throws SQLException{
+        List<String> nomeProfessores = repository.listaProfessorNome(requisicaoDTO.listaProfessorIds());
+
+        return mapper.paraRespostaDto(repository.inserirCurso(mapper.paraEntidade(requisicaoDTO)), nomeProfessores);
+    }
+
+    public CriacaoCursoRespostaDTO atualizar(int id, CriacaoCursoRequisicaoDTO requisicaoDTO) throws SQLException{
         Curso curso = repository.buscarCursoPorId(id);
 
         if(curso == null){
-            throw new RuntimeException("Curso inexistete!");
+            throw new RuntimeException("Professor não existe!");
         }
 
-        Curso newCurso = mapper.paraUpdate(requisicaoCurso, curso);
-        repository.atualizarCurso(newCurso);
-        return mapper.paraRespostaDto(newCurso);
+        List<String> professores = repository.listaProfessorNome(requisicaoDTO.listaProfessorIds());
+
+        Curso newCurso = mapper.paraUpdate(requisicaoDTO, curso);
+        repository.atualizarCurso(id, newCurso);
+        return mapper.paraRespostaDto(newCurso, professores);
     }
 
-    public void deletarCurso(int id) throws SQLException{
+    public void excluir(int id) throws SQLException{
         Curso curso = repository.buscarCursoPorId(id);
 
-        if(!repository.cursoExiste(id)){
-            throw new RuntimeException("Curso inexistente!");
+        if(curso == null){
+            throw new RuntimeException("Curso não existe!");
         }
+
         repository.deletarCurso(id);
     }
+
 }

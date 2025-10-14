@@ -20,51 +20,48 @@ public class AlunoController {
     public AlunoController(AlunoService service){ this.service = service; }
 
     @PostMapping
-    public ResponseEntity<CriacaoAlunoRespostaDTO> criarAluno(@Valid @RequestBody CriacaoAlunoRequisicaoDTO requisicaoAluno){
+    public ResponseEntity<CriacaoAlunoRespostaDTO> criar(@Valid @RequestBody CriacaoAlunoRequisicaoDTO requisicaoAluno){
         try{
             return ResponseEntity.status(HttpStatus.CREATED).body(service.criar(requisicaoAluno));
         }catch (SQLException e){
-            e.printStackTrace();
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
 
     @GetMapping
-    public ResponseEntity<List<CriacaoAlunoRespostaDTO>> buscarTodosAlunos(){
+    public ResponseEntity<List<CriacaoAlunoRespostaDTO>> buscarTodos(){
         try{
             return ResponseEntity.status(HttpStatus.OK).body(service.listarAlunos());
         }catch (SQLException e){
-            e.printStackTrace();
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<CriacaoAlunoRespostaDTO> buscarAlunoPorId(@PathVariable int id){
+    public ResponseEntity<CriacaoAlunoRespostaDTO> buscarPorId(@PathVariable int id){
         try{
-            return ResponseEntity.status(HttpStatus.OK).body(service.listarPorId(id));
+            return ResponseEntity.status(HttpStatus.OK).body(service.buscarAlunoPorId(id));
         }catch (SQLException e){
-            e.printStackTrace();
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<CriacaoAlunoRespostaDTO> atualizarAluno(@Valid @PathVariable int id, @RequestBody CriacaoAlunoRequisicaoDTO requisicaoAluno){
+    public ResponseEntity<CriacaoAlunoRespostaDTO> atualizar(@PathVariable int id, @Valid @RequestBody CriacaoAlunoRequisicaoDTO requisicaoAluno){
         try{
-            return ResponseEntity.status(HttpStatus.OK).body(service.atualizarAluno(id, requisicaoAluno));
+            return ResponseEntity.status(HttpStatus.OK).body(service.atualizar(id, requisicaoAluno));
         }catch (Exception e){
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletarAluno(@PathVariable int id){
+    public ResponseEntity<Void> deletar(@PathVariable int id){
         try{
-            service.deletarAluno(id);
+            service.excluir(id);
+            return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
         }catch (SQLException e){
-            e.printStackTrace();
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
-        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 }

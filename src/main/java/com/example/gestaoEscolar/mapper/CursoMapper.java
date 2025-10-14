@@ -8,22 +8,22 @@ import org.springframework.stereotype.Component;
 @Component
 public class CursoMapper {
 
-    public Curso paraEntidade(CriacaoCursoRequisicaoDTO requisicaoDTO){
-        return new Curso(requisicaoDTO.nome(), requisicaoDTO.codigo());
+    public Curso paraEntidade(CriacaoCursoRequisicaoDTO requisicaoDto){
+        return new Curso(requisicaoDto.nome(), requisicaoDto.codigo());
     }
 
     public CriacaoCursoRespostaDTO paraRespostaDto(Curso curso){
         return new CriacaoCursoRespostaDTO(curso.getId(), curso.getNome(), curso.getCodigo());
     }
 
-    public Curso paraUpdate(CriacaoCursoRequisicaoDTO requisicaoDTO, Curso curso){
+    public Curso paraUpdate(CriacaoCursoRequisicaoDTO requisicaoDto, Curso curso){
 
-        if(!requisicaoDTO.nome().equals(curso.getNome()) && requisicaoDTO.nome() != null){
-            curso.setNome(requisicaoDTO.nome());
+        if(!requisicaoDto.nome().equals(curso.getNome()) && requisicaoDto.nome() != null){
+            curso.setNome(requisicaoDto.nome());
         }
 
-        if(!requisicaoDTO.codigo().equals(curso.getCodigo()) && requisicaoDTO.codigo() != null){
-            curso.setCodigo(requisicaoDTO.codigo());
+        if(!requisicaoDto.codigo().equals(curso.getCodigo()) && requisicaoDto.codigo() != null){
+            curso.setCodigo(requisicaoDto.codigo());
         }
 
         return curso;

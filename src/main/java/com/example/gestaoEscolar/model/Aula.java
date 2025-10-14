@@ -3,20 +3,27 @@ package com.example.gestaoEscolar.model;
 import java.time.LocalDateTime;
 
 public class Aula {
+
     private int id;
-    private int idTurma;
+    private int turmaId;
     private LocalDateTime dataHora;
     private String assunto;
 
-    public Aula(int id, int idTurma, LocalDateTime dataHora, String assunto) {
+    public Aula(int id, int turmaId, LocalDateTime dataHora, String assunto) {
         this.id = id;
-        this.idTurma = idTurma;
+        this.turmaId = turmaId;
         this.dataHora = dataHora;
         this.assunto = assunto;
     }
 
-    public Aula(int idTurma, LocalDateTime dataHora, String assunto) {
-        this.idTurma = idTurma;
+    public Aula(int turmaId, LocalDateTime dataHora, String assunto) {
+        this.turmaId = turmaId;
+        this.dataHora = dataHora;
+        this.assunto = assunto;
+    }
+
+    public Aula(int id, String assunto, LocalDateTime dataHora) {
+        this.id = id;
         this.dataHora = dataHora;
         this.assunto = assunto;
     }
@@ -29,20 +36,20 @@ public class Aula {
         this.id = id;
     }
 
-    public int getIdTurma() {
-        return idTurma;
+    public int getTurmaId() {
+        return turmaId;
     }
 
-    public void setIdTurma(int idTurma) {
-        this.idTurma = idTurma;
+    public void setTurmaId(int turmaId) {
+        this.turmaId = turmaId;
     }
 
     public LocalDateTime getDataHora() {
         return dataHora;
     }
 
-    public void setDataHora(LocalDateTime dataHora) {
-        this.dataHora = dataHora;
+    public void setDataHora(LocalDateTime data_hora) {
+        this.dataHora = data_hora;
     }
 
     public String getAssunto() {

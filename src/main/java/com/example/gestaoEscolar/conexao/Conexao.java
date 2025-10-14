@@ -1,4 +1,4 @@
-package com.example.gestaoEscolar.Conexao;
+package com.example.gestaoEscolar.conexao;
 
 import java.sql.Connection;
 import java.sql.DriverManager;

@@ -1,22 +1,28 @@
 package com.example.gestaoEscolar.model;
 
 public class Turma {
+
     private int id;
     private String nome;
-    private int idCurso;
-    private int idProfessor;
+    private int cursoId;
+    private int professorId;
 
-    public Turma(int id, String nome, int idCurso, int idProfessor) {
+    public Turma(int id, String nome, int cursoId, int professorId) {
         this.id = id;
         this.nome = nome;
-        this.idCurso = idCurso;
-        this.idProfessor = idProfessor;
+        this.cursoId = cursoId;
+        this.professorId = professorId;
     }
 
-    public Turma(String nome, int idCurso, int idProfessor) {
+    public Turma(String nome, int cursoId, int professorId) {
         this.nome = nome;
-        this.idCurso = idCurso;
-        this.idProfessor = idProfessor;
+        this.cursoId = cursoId;
+        this.professorId = professorId;
+    }
+
+    public Turma(int id, String nome) {
+        this.id = id;
+        this.nome = nome;
     }
 
     public int getId() {
@@ -35,20 +41,19 @@ public class Turma {
         this.nome = nome;
     }
 
-    public int getIdCurso() {
-        return idCurso;
+    public int getCursoId() {
+        return cursoId;
     }
 
-    public void setIdCurso(int idCurso) {
-        this.idCurso = idCurso;
+    public void setCursoId(int cursoId) {
+        this.cursoId = cursoId;
     }
 
-    public int getIdProfessor() {
-        return idProfessor;
+    public int getProfessorId() {
+        return professorId;
     }
 
-    public void setIdProfessor(int idProfessor) {
-        this.idProfessor = idProfessor;
+    public void setProfessorId(int professorId) {
+        this.professorId = professorId;
     }
 }
-

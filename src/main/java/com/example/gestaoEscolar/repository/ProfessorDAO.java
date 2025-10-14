@@ -1,6 +1,6 @@
 package com.example.gestaoEscolar.repository;
 
-import com.example.gestaoEscolar.Conexao.Conexao;
+import com.example.gestaoEscolar.conexao.Conexao;
 import com.example.gestaoEscolar.model.Professor;
 import org.springframework.stereotype.Repository;
 

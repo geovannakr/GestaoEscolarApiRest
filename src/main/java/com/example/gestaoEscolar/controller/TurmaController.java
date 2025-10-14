@@ -22,7 +22,7 @@ public class TurmaController {
     }
 
     @PostMapping
-    public ResponseEntity<CriacaoTurmaRespostaDTO> criarAluno (@Valid @RequestBody CriacaoTurmaRequisicaoDTO requisicaoTurma) {
+    public ResponseEntity<CriacaoTurmaRespostaDTO> criar (@Valid @RequestBody CriacaoTurmaRequisicaoDTO requisicaoTurma) {
         try{
             return ResponseEntity.status(HttpStatus.CREATED).body(service.criar(requisicaoTurma));
         }catch (SQLException e){

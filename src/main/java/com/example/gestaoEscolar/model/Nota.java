@@ -1,23 +1,29 @@
 package com.example.gestaoEscolar.model;
 
 public class Nota {
+
     private int id;
-    private int idAluno;
-    private int idAula;
+    private int alunoId;
+    private int aulaId;
     private double valor;
 
-    public Nota(int id, int idAluno, int idAula, double valor) {
+    public Nota(int id, int alunoId, int aulaId, double valor) {
         this.id = id;
-        this.idAluno = idAluno;
-        this.idAula = idAula;
+        this.alunoId = alunoId;
+        this.aulaId = aulaId;
         this.valor = valor;
     }
 
-    public Nota(int idAluno, int idAula, double valor) {
-        this.idAluno = idAluno;
-        this.idAula = idAula;
+    public Nota(int alunoId, int aulaId, double valor) {
+        this.alunoId = alunoId;
+        this.aulaId = aulaId;
         this.valor = valor;
     }
+
+    public Nota(int id, double valor) {
+        this.valor = valor;
+    }
+
 
     public int getId() {
         return id;
@@ -27,20 +33,20 @@ public class Nota {
         this.id = id;
     }
 
-    public int getIdAluno() {
-        return idAluno;
+    public int getAlunoId() {
+        return alunoId;
     }
 
-    public void setIdAluno(int idAluno) {
-        this.idAluno = idAluno;
+    public void setAlunoId(int alunoId) {
+        this.alunoId = alunoId;
     }
 
-    public int getIdAula() {
-        return idAula;
+    public int getAulaId() {
+        return aulaId;
     }
 
-    public void setIdAula(int idAula) {
-        this.idAula = idAula;
+    public void setAulaId(int aulaId) {
+        this.aulaId = aulaId;
     }
 
     public double getValor() {

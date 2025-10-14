@@ -1,7 +1,6 @@
 package com.example.gestaoEscolar.repository;
 
-import com.example.gestaoEscolar.Conexao.Conexao;
-import com.example.gestaoEscolar.model.Curso;
+import com.example.gestaoEscolar.conexao.Conexao;
 import com.example.gestaoEscolar.model.Turma;
 
 import java.sql.*;
@@ -34,8 +33,8 @@ public class TurmaDAO {
         PreparedStatement stmt = conn.prepareStatement(query, Statement.RETURN_GENERATED_KEYS)){
 
             stmt.setString(1, turma.getNome());
-            stmt.setInt(2,turma.getIdCurso());
-            stmt.setInt(3,turma.getIdProfessor());
+            stmt.setInt(2,turma.getCursoId());
+            stmt.setInt(3,turma.getProfessorId());
             stmt.executeUpdate();
 
             ResultSet rs = stmt.getGeneratedKeys();
@@ -97,8 +96,8 @@ public class TurmaDAO {
             PreparedStatement stmt = conn.prepareStatement(query)){
 
            stmt.setString(1,turma.getNome());
-           stmt.setInt(2,turma.getIdCurso());
-           stmt.setInt(3,turma.getIdProfessor());
+           stmt.setInt(2,turma.getCursoId());
+           stmt.setInt(3,turma.getProfessorId());
            stmt.setInt(4,turma.getId());
            stmt.executeUpdate();
         }

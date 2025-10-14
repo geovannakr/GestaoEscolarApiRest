@@ -20,37 +20,34 @@ public class CursoController {
     public CursoController(CursoService service){ this.service = service;}
 
     @PostMapping
-    public ResponseEntity<CriacaoCursoRespostaDTO> criarCurso(@Valid @RequestBody CriacaoCursoRequisicaoDTO requisicaoCurso){
+    public ResponseEntity<CriacaoCursoRespostaDTO> criar(@Valid @RequestBody CriacaoCursoRequisicaoDTO requisicaoCurso){
         try{
             return ResponseEntity.status(HttpStatus.CREATED).body(service.criar(requisicaoCurso));
         }catch (SQLException e){
-            e.printStackTrace();
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
 
     @GetMapping
-    public ResponseEntity<List<CriacaoCursoRespostaDTO>> buscarTodosCursos(){
+    public ResponseEntity<List<CriacaoCursoRespostaDTO>> buscarTodos(){
         try{
             return ResponseEntity.status(HttpStatus.OK).body(service.listarCursos());
         }catch (SQLException e){
-            e.printStackTrace();
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<CriacaoCursoRespostaDTO> buscarCursoPorId(@PathVariable int id){
+    public ResponseEntity<CriacaoCursoRespostaDTO> buscarPorId(@PathVariable int id){
         try{
             return ResponseEntity.status(HttpStatus.OK).body(service.listarPorId(id));
         }catch (SQLException e){
-            e.printStackTrace();
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<CriacaoCursoRespostaDTO> atualizarCurso(@Valid @PathVariable int id, @RequestBody CriacaoCursoRequisicaoDTO requisicaoCurso){
+    public ResponseEntity<CriacaoCursoRespostaDTO> atualizar(@PathVariable int id, @Valid @RequestBody CriacaoCursoRequisicaoDTO requisicaoCurso){
         try{
             return ResponseEntity.status(HttpStatus.OK).body(service.atualizarCurso(id, requisicaoCurso));
         }catch (Exception e){
@@ -60,12 +57,12 @@ public class CursoController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletarCurso(@PathVariable int id){
+    public ResponseEntity<Void> deletar(@PathVariable int id){
         try{
             service.deletarCurso(id);
+            return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
         }catch (SQLException e){
-            e.printStackTrace();
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
-        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 }

@@ -13,21 +13,21 @@ public class TurmaMapper {
     }
 
     public CriacaoTurmaRespostaDTO paraRespostaDto(Turma turma){
-        return new CriacaoTurmaRespostaDTO(turma.getId(), turma.getNome(), turma.getIdCurso(), turma.getIdProfessor());
+        return new CriacaoTurmaRespostaDTO(turma.getId(), turma.getNome(), turma.getCursoId(), turma.getProfessorId());
     }
 
-    public Turma paraUpdate(CriacaoTurmaRequisicaoDTO requisicaoDTO, Turma turma){
+    public Turma paraUpdate(CriacaoTurmaRequisicaoDTO requisicaoDto, Turma turma){
 
-        if(!requisicaoDTO.nome().equals(turma.getNome()) && requisicaoDTO.nome() != null){
-            turma.setNome(requisicaoDTO.nome());
+        if(!requisicaoDto.nome().equals(turma.getNome()) && requisicaoDto.nome() != null){
+            turma.setNome(requisicaoDto.nome());
         }
 
-        if(requisicaoDTO.idCurso() != turma.getIdCurso() && requisicaoDTO.idCurso() != 0){
-            turma.setIdCurso(requisicaoDTO.idCurso());
+        if(requisicaoDto.idCurso() != turma.getCursoId() && requisicaoDto.idCurso() != 0){
+            turma.setCursoId(requisicaoDto.idCurso());
         }
 
-        if(requisicaoDTO.idProfessor() != turma.getIdProfessor() && requisicaoDTO.idProfessor() != 0){
-            turma.setIdProfessor(requisicaoDTO.idProfessor());
+        if(requisicaoDto.idProfessor() != turma.getProfessorId() && requisicaoDto.idProfessor() != 0){
+            turma.setProfessorId(requisicaoDto.idProfessor());
         }
         return turma;
     }
